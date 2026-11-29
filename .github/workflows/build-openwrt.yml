@@ -123,7 +123,7 @@ jobs:
         ls -lh "$GITHUB_WORKSPACE/firmware"
 
     - name: Upload firmware to Artifacts
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v5
       with:
         name: OpenWrt_x86_ESXi_${{ env.FILE_DATE }}
         path: firmware/
@@ -138,7 +138,7 @@ jobs:
         ls -lh "$GITHUB_WORKSPACE/release"
 
     - name: Deploy to Server
-      uses: easingthemes/ssh-deploy@v5.1.0
+      uses: easingthemes/ssh-deploy@v6
       with:
         SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
         REMOTE_HOST: ${{ secrets.REMOTE_HOST }}
